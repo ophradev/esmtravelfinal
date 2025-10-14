@@ -1,5 +1,10 @@
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import Gallery from "../Gallery";
 
 export default function GalleryExample() {
-  return <Gallery />;
+  return (
+    <LanguageProvider>
+      <Gallery />
+    </LanguageProvider>
+  );
 }

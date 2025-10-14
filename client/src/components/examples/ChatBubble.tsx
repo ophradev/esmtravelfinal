@@ -1,5 +1,10 @@
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import ChatBubble from "../ChatBubble";
 
 export default function ChatBubbleExample() {
-  return <ChatBubble />;
+  return (
+    <LanguageProvider>
+      <ChatBubble />
+    </LanguageProvider>
+  );
 }

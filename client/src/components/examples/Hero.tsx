@@ -1,5 +1,10 @@
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import Hero from "../Hero";
 
 export default function HeroExample() {
-  return <Hero />;
+  return (
+    <LanguageProvider>
+      <Hero />
+    </LanguageProvider>
+  );
 }

@@ -1,5 +1,10 @@
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import Contact from "../Contact";
 
 export default function ContactExample() {
-  return <Contact />;
+  return (
+    <LanguageProvider>
+      <Contact />
+    </LanguageProvider>
+  );
 }

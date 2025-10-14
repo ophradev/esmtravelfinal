@@ -1,16 +1,19 @@
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ServiceCardProps {
   icon: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descKey: string;
   index: number;
 }
 
-function ServiceCard({ icon, title, description, index }: ServiceCardProps) {
+function ServiceCard({ icon, titleKey, descKey, index }: ServiceCardProps) {
+  const { t } = useLanguage();
+
   return (
     <Card
-      className="hover:-translate-y-2 transition-all duration-300 border-l-4 border-l-primary"
+      className="hover:-translate-y-2 transition-all duration-300 border-l-4 border-l-primary shadow-md"
       data-testid={`card-service-${index}`}
     >
       <CardHeader>
@@ -22,13 +25,13 @@ function ServiceCard({ icon, title, description, index }: ServiceCardProps) {
             ></i>
           </div>
           <h3 className="font-heading text-xl md:text-2xl font-bold text-card-foreground">
-            {title}
+            {t(titleKey)}
           </h3>
         </div>
       </CardHeader>
       <CardContent>
         <p className="text-base text-muted-foreground leading-relaxed">
-          {description}
+          {t(descKey)}
         </p>
       </CardContent>
     </Card>
@@ -36,42 +39,38 @@ function ServiceCard({ icon, title, description, index }: ServiceCardProps) {
 }
 
 export default function Services() {
+  const { t } = useLanguage();
+
   const services = [
     {
       icon: "fas fa-map-marked-alt",
-      title: "Voyages Personnalisés",
-      description:
-        "Conception d'itinéraires uniques adaptés à vos envies, votre budget et vos contraintes. Excursions culturelles, safaris photo, treks en nature, séjours balnéaires, voyages d'affaires.",
+      titleKey: "customTravels",
+      descKey: "customTravelsDesc",
     },
     {
       icon: "fas fa-hotel",
-      title: "Hébergement & Logistique",
-      description:
-        "Sélection rigoureuse d'hôtels, lodges et hébergements authentiques, réservation de transports locaux (vols internes, véhicules avec chauffeur, etc.).",
+      titleKey: "accommodation",
+      descKey: "accommodationDesc",
     },
     {
       icon: "fas fa-user-friends",
-      title: "Guides Experts",
-      description:
-        "Mise à disposition de guides locaux francophones et anglophones, connaissant parfaitement la région et ses secrets.",
+      titleKey: "expertGuides",
+      descKey: "expertGuidesDesc",
     },
     {
       icon: "fas fa-shield-alt",
-      title: "Assistance & Sécurité",
-      description:
-        "Assistance 24/7 sur place, conseils santé et sécurité, gestion des formalités (visas si applicable).",
+      titleKey: "assistance",
+      descKey: "assistanceDesc",
     },
     {
       icon: "fas fa-users",
-      title: "Forfaits Groupes & Événements",
-      description:
-        "Organisation de voyages pour groupes, séminaires, incentives et événements spéciaux en Afrique de l'Ouest.",
+      titleKey: "groupPackages",
+      descKey: "groupPackagesDesc",
     },
     {
       icon: "fas fa-globe-africa",
-      title: "Découverte Culturelle",
-      description:
-        "Immersion authentique dans les traditions locales, rencontres avec les artisans, participation aux festivals et cérémonies culturelles.",
+      titleKey: "culturalDiscovery",
+      descKey: "culturalDiscoveryDesc",
     },
   ];
 
@@ -82,11 +81,10 @@ export default function Services() {
           className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-center"
           data-testid="text-services-title"
         >
-          Nos Services : L'Art du Voyage Sur Mesure
+          {t("servicesTitle")}
         </h2>
         <p className="text-lg md:text-xl text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
-          Des solutions complètes pour faire de votre voyage en Afrique de
-          l'Ouest une expérience exceptionnelle
+          {t("servicesSubtitle")}
         </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

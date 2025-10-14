@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { MessageCircle, X } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ChatBubble() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -30,10 +32,10 @@ export default function ChatBubble() {
               </div>
               <div>
                 <h3 className="font-heading text-lg font-bold">
-                  Assistant ESM Travel
+                  {t("chatAssistant")}
                 </h3>
                 <p className="text-sm text-primary-foreground/80">
-                  Comment puis-je vous aider ?
+                  {t("chatHelp")}
                 </p>
               </div>
             </div>
@@ -41,17 +43,17 @@ export default function ChatBubble() {
           <CardContent className="p-6">
             <div className="bg-muted/50 rounded-lg p-4 mb-4 min-h-[200px] flex items-center justify-center">
               <p className="text-muted-foreground text-center">
-                Assistant virtuel à venir...
+                {t("chatPlaceholder")}
                 <br />
                 <span className="text-sm">
-                  Intégration future d'un chatbot IA
+                  {t("chatSubtext")}
                 </span>
               </p>
             </div>
             <div className="flex gap-2">
               <input
                 type="text"
-                placeholder="Tapez votre message..."
+                placeholder={t("typMessage")}
                 className="flex-1 px-4 py-2 rounded-md border border-input bg-background text-foreground"
                 disabled
                 data-testid="input-chat"
